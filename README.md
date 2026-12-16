@@ -1,8 +1,8 @@
-# learning-curve-saturation
+# Using learning curves to decide when to collect more data
 
-A tiny, single-file experiment answering a practical modeling question:
-**should you spend time gathering more data, or has your model already
-saturated?**
+Train the same model on progressively larger subsets of the training
+data. Use the validation curve to judge whether collecting more examples
+is likely to help.
 
 When feature engineering and model swaps only give marginal gains, the usual
 suspect is insufficient data — but collecting data is expensive, so it pays to
@@ -12,7 +12,7 @@ check first. The check is a cumulative-subset learning curve:
 2. Train the same model on part 1, then parts 1-2, then 1-3, and so on.
 3. Score every model on one fixed validation set and plot the curve.
 
-Two shapes are possible:
+Look for two common patterns.
 
 - **Rising curve** — validation performance is still climbing when you reach
   100% of your data. More data will likely help.
@@ -25,14 +25,14 @@ shapes (a hard problem with little data, and an easy problem with ample data),
 prints a per-slice accuracy table with an automatic verdict, and saves the
 combined plot.
 
+![Using learning curves to decide when to collect more data · Architecture and data flow](docs/architecture.svg)
+
 ## Code map
 
 | File | Responsibility |
 |------|----------------|
 | `learning_curve.py` | Everything: cumulative-subset curve computation, saturation heuristic, two synthetic scenarios, plotting |
 | `requirements.txt` | numpy, scikit-learn, matplotlib |
-
-(Single-file demo, so no architecture diagram needed.)
 
 ## Run it
 
